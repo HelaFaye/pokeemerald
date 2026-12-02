@@ -1,0 +1,32 @@
+# Agent Instructions
+
+## Working method
+- Read this file, the README, contribution/build instructions, and relevant source before editing. Trace the actual call path and data flow; do not infer behavior from filenames or old notes alone.
+- Check the current branch, worktree status, diff, remotes, and submodules before changing anything. Preserve existing user edits and uncommitted work; never reset, clean, force-push, or overwrite it to make a task easier.
+- Make small, reviewable changes. Prefer short sequential shell commands whose failures remain visible; do not use `set -e`, `exec`, or `exit` to bundle multi-step work.
+- Distinguish implemented behavior from plans, guesses, simulation output, and unverified hardware behavior.
+
+## Plans, progress, and handoffs
+- For substantial or multi-step work, keep the repository's plan, progress log, and engineering handoff current. Read them before work, update them as decisions or evidence change, and update relevant documents at the end of each work session.
+- Record what changed, why, exact verification performed (commands and CI run links when available), results, remaining gaps, and next actionable steps. Do not mark work complete merely because code was written.
+- Reuse the existing documentation structure. Create a new plan/progress/handoff document only when the work warrants a durable record; avoid duplicate or stale status documents.
+
+## Verification and claims
+- Before claiming success, inspect the diff and run the narrowest relevant tests, then broader build/integration checks affected by the change. Check formatting, generated outputs, and CI results where applicable.
+- Add deterministic regression tests for bugs. Prefer fixtures and mocks; do not turn a test into a destructive or live-device operation.
+- State exactly what passed, what failed, what was skipped, and what remains unverified. A host test, mock, emulator, or design-rule check is not proof of physical-device behavior.
+
+## Automation and upstream work
+- Put repeatable, deterministic checks in CI when practical, extending existing workflows rather than adding redundant jobs.
+- When a change fixes an upstream defect or dependency issue, inspect the source project's current implementation and contribution rules. Keep local changes separable, preserve attribution and license notices, and send a focused upstream fix/backport when useful. Do not blindly merge upstream or overwrite project-specific work.
+
+## Project-specific guidance
+This is a fork of pret's Pokémon Emerald GBA decompilation and build system.
+
+- Read `INSTALL.md`, the build Makefiles, matching assembly/C source, symbols, and CI workflow before editing. Preserve the project's coding and decompilation conventions.
+- Verify against the exact supported Emerald ROM revision and SHA-1. Keep copyrighted ROMs out of the repository and CI; build from a user-supplied local ROM and use synthetic fixtures for unit tests where possible.
+- Run the standard clean/build checks and compare the rebuilt ROM or affected disassembly against a known baseline. Test gameplay regressions with mGBA or another validated GBA emulator, then use hardware when timing, link, audio, or cartridge behavior matters.
+- Do not convert guessed assembly labels, addresses, or behavior into established facts. Keep symbols and decompilation notes traceable to disassembly, known references, or reproducible runtime observations.
+
+## Fork maintenance
+- This repository is a fork. Check the parent project's current code, release notes, and contribution guidance before changing inherited behavior. Keep local changes distinguishable from upstream changes, preserve notices, and prepare focused upstream contributions for fixes that benefit the parent project.
