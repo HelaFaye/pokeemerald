@@ -73,5 +73,6 @@ This is a fork of pret's Pokémon Emerald GBA decompilation and build system.
 - Do not convert guessed assembly labels, addresses, or behavior into established facts. Keep symbols and decompilation notes traceable to disassembly, known references, or reproducible runtime observations.
 
 ## Upstream/dependency scope
+Verified GitHub fork metadata: parent/source repository is `pret/pokeemerald`.
 
 Review pret/pokeemerald and build-tool changes. Keep exact supported US ROM revision/hash and disassembly provenance explicit.
